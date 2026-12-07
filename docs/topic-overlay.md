@@ -42,6 +42,19 @@ not remember the previous level, reapply it when cliamp starts later, or reset
 it when the service stops through another command. cliamp is optional; these
 commands do not change the desktop master volume.
 
+`stream camera apply` requests the saved image controls for both cameras without
+changing their video mode. It calls the personal Hyprland dotfiles script at
+`~/.config/hypr/personal/scripts/camera-settings`; that script and `v4l2-ctl`
+must be available. It attempts remaining controls if one fails and returns a
+nonzero status if any operation fails. OBS may override controls when opening a
+camera. Sanitized script backups are in `system/camera-backup/` and require
+local device paths before use.
+
+The personal `Super+Shift+S` streaming-layout shortcut also runs the full camera
+script before launching or focusing OBS. It requests 1080p MJPEG at 30 fps,
+but busy cameras can reject that request. Failure does not block OBS startup;
+the request and persistence have not been verified after restarting OBS.
+
 `stream status` reports service, topic, keys, chat, and preview status. It
 continues if a module is unavailable and returns nonzero if it cannot check one.
 `stream serve` runs the service in the foreground for debugging. Do not run it

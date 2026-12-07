@@ -3,7 +3,9 @@
 Supporting evidence for
 [B001, repeatable camera setup](project/work/B001-repeatable-cameras.md).
 These are historical observations, not a fresh device inspection or an accepted
-preset. Brief 1 remains Draft.
+preset. Brief 1 remains Draft. The cameras have since been swapped: the C950 is
+now overhead and the S600 is the face camera. The roles and node numbers below
+refer to the earlier experiments.
 
 ## Status after 2026-10-22
 
@@ -116,6 +118,19 @@ The last brightness comparison favoured gain 25 and contrast 60 visually, but
 it ran with automatic white balance enabled. Its colour is not a validated
 manual-white-balance result. Tom was still unsure about overall darkness and
 flatness; no final image was accepted.
+
+## Current camera baseline
+
+The current live-control snapshot is in `camera-settings-snapshot.md` at the
+repository root. A Hyprland startup script applies these values, and
+`stream camera apply` requests the image controls again without changing the
+video mode. OBS or another camera application may override them. The 1080p
+30 fps mode request and restart behavior have not been verified with OBS.
+
+Sanitized backup copies of the camera and streaming-layout scripts are in
+`system/camera-backup/`. They are not active scripts; the camera device paths
+must be selected before use. The live script is maintained in the separate
+Hyprland dotfiles repository.
 
 ## Resume procedure
 

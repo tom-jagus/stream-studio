@@ -33,7 +33,7 @@ Stream Studio owns stream-specific configuration, services, presentation, and
 setup guidance for Tom's Hyprland / Omarchy desktop. OBS handles capture, audio,
 composition, and encoding; a local service supplies backgrounds and overlays.
 
-Scope includes the EMEET C950 face camera, EMEET S600 overhead camera, repeatable
+Scope includes the EMEET S600 face camera, EMEET C950 overhead camera, repeatable
 audio settings, and Starting, Working, Talking, Break, Ending, and Privacy
 scenes. Working reserves the left 75% for screen content and the right 25% for
 cameras and overlays. Talking prioritizes a large face view. Neither uses an

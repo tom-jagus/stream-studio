@@ -135,6 +135,8 @@ def main() -> int:
     keys.add_argument("action", choices=("on", "off", "toggle", "status"))
     preview = commands.add_parser("preview", help="Control the desktop stream preview")
     preview.add_argument("action", choices=("on", "off", "toggle", "status"))
+    camera = commands.add_parser("camera", help="Apply camera image controls")
+    camera.add_argument("action", choices=("apply",))
     chat = commands.add_parser("chat", help="Control YouTube chat presentation")
     chat_commands = chat.add_subparsers(dest="action", required=True)
     chat_commands.add_parser("start").add_argument("argument")
@@ -150,6 +152,9 @@ def main() -> int:
             if result == 0:
                 set_cliamp_volume(-15 if args.command == "start" else 0)
             return result
+        if args.command == "camera":
+            script = Path.home() / ".config/hypr/personal/scripts/camera-settings"
+            return subprocess.run(["bash", str(script), "--controls-only"]).returncode
         if args.command == "status":
             return status()
         if args.command == "install-service":

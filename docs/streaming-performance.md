@@ -3,7 +3,8 @@
 This guide records the inspected baseline on the Ryzen 7 4700U laptop with
 integrated Radeon graphics and about 7.1 GiB usable memory. It is a starting
 point, not proof that a full stream will remain smooth. The findings and
-settings below were inspected on 14 November 2026.
+historical observations below were inspected on 14 November 2026. The current
+OBS profile and stream observations were inspected on 7 December 2026.
 
 ## Current baseline
 
@@ -20,13 +21,26 @@ The latest inspected OBS log showed both cameras capturing 1920x1080 MJPEG at
 and consider 720p capture if image quality permits, then verify the negotiated
 modes in the OBS log. These are proposals, not confirmed current settings.
 
-An earlier 1440p x264 stream lost frames to both rendering and encoding lag,
-not only network drops. A later 1080p VAAPI test started successfully, but
+Streams on 5 and 6 December at 1440p with x264 lost frames to both rendering
+and encoding lag, not only network drops. In an earlier 1080p VAAPI test,
 Hyprland aborted after the AMD driver reported framebuffer failures and
 insufficient memory for command submission. VAAPI may have contributed to
 shared graphics memory pressure; the evidence does not establish it as the
 sole cause. The current x264 baseline avoids relying on VAAPI, but moves
 encoding work to the CPU.
+
+On 7 December, a 1080p output stream with the ChatGPT desktop app closed
+appeared smoother. Tom tested all three intro scenes: OBS counters did not
+increase during those tests, and playback looked smooth on a phone. Opening and
+using the ChatGPT desktop app coincided with frame losses and memory pressure;
+Codex CLI felt better in this session. These observations do not isolate every
+cause of lag. Discord opened without a significant counter increase, but a
+voice call was not tested.
+
+Both cameras advertised 1080p MJPEG at 30 and 60 fps. OBS and device readback
+reported 60 fps despite the OBS selection of 30 fps. A live mode change failed
+while OBS held the devices. The startup script now requests 30 fps before OBS,
+but OBS reopening and mode persistence remain unverified.
 
 ### Local text-to-speech
 

@@ -1,0 +1,45 @@
+#!/usr/bin/env bash
+
+# Apply the camera settings captured in stream-studio/camera-settings-snapshot.md.
+# Camera-specific paths prevent accidentally configuring another video device.
+status=0
+mode=${1:-full}
+if [[ $mode != full && $mode != --controls-only ]]; then
+  printf 'Usage: %s [--controls-only]\n' "$0" >&2
+  exit 2
+fi
+
+apply_camera() {
+  local device=$1
+  local controls=$2
+
+  if [[ ! -e $device ]]; then
+    printf 'Camera not available: %s\n' "$device" >&2
+    return 1
+  fi
+
+  local failed=0
+  # Try each operation even if another fails, including on a busy device.
+  v4l2-ctl -d "$device" -c white_balance_automatic=0 || failed=1
+  v4l2-ctl -d "$device" -c auto_exposure=1 || failed=1
+  local control
+  local -a control_list
+  IFS=, read -r -a control_list <<< "$controls"
+  for control in "${control_list[@]}"; do
+    v4l2-ctl -d "$device" -c "$control" || failed=1
+  done
+
+  if [[ $mode == full ]]; then
+    v4l2-ctl -d "$device" --set-fmt-video=width=1920,height=1080,pixelformat=MJPG || failed=1
+    v4l2-ctl -d "$device" --set-parm=30 || failed=1
+  fi
+  return "$failed"
+}
+
+overhead=/dev/v4l/by-id/SELECT_C950_VIDEO_INDEX0
+face=/dev/v4l/by-id/SELECT_S600_VIDEO_INDEX0
+
+apply_camera "$overhead" 'white_balance_temperature=3900,exposure_time_absolute=200,gain=28,brightness=0,contrast=57,saturation=65,hue=5,gamma=180,power_line_frequency=1,sharpness=32,backlight_compensation=0,focus_automatic_continuous=1,zoom_absolute=0' || status=1
+apply_camera "$face" 'white_balance_temperature=3500,exposure_time_absolute=200,gain=40,brightness=122,contrast=128,saturation=128,hue=128,gamma=50,power_line_frequency=1,sharpness=128,backlight_compensation=1,focus_automatic_continuous=1,zoom_absolute=100' || status=1
+
+exit "$status"
