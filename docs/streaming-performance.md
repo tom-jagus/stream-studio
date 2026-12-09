@@ -10,11 +10,13 @@ OBS profile and stream observations were inspected on 7 December 2026.
 
 ### OBS
 
-The saved `Untitled` OBS profile uses Simple output mode with x264 software
-encoding and the `veryfast` preset. Its base canvas is 2560x1440, output is
-1920x1080 at 30 fps, and the downscale filter is bicubic. The saved video
-bitrate is 13,500 kbps. Check the effective settings and stream destination
-before broadcasting; the scene snapshot does not restore the output profile.
+The earlier `Untitled` OBS profile used a 2560x1440 canvas and 1920x1080
+output at 30 fps. Separate native 1440p and 1080p profiles and scene
+collections are now available. Both use x264, the `veryfast` preset, and a
+13,500 kbps video bitrate. Select the matching profile and collection and check
+the destination before broadcasting. See the [OBS guide](../obs/README.md).
+The native 1080p canvas is intended for comparison; its performance effect has
+not been measured.
 
 The latest inspected OBS log showed both cameras capturing 1920x1080 MJPEG at
 60 fps. This is not necessary for 30 fps output. Try 30 fps on each camera

@@ -36,22 +36,22 @@ machine settings or duplicating camera tuning.
 
 ## Tasks
 
-- [ ] Identify the minimal configuration, assets, and external dependencies needed
-      to reproduce the accepted scenes.
-- [ ] Prepare and inspect exports or other restoration artifacts with private
-      values separated from reusable configuration.
-- [ ] Write setup and verification guidance matching the actual artifacts.
+- [x] Identify the configuration, assets, and external dependencies needed
+      to reproduce the current scenes.
+- [x] Prepare and inspect restoration artifacts with private values separated
+      from reusable configuration.
+- [x] Write setup and verification guidance matching the actual artifacts.
 - [ ] Agree on a safe restoration-test location or method before importing.
 - [ ] Perform the authorized check and report any gaps against accepted layouts.
 
 ## Current artifacts
 
-A newer sanitized scene snapshot and a separate-collection installation script
-are available in [OBS scene snapshots](../../../obs/README.md). They include the
-later browser sources and added scene, but still require manual device, text,
-and permission setup. Structural inspection is not an OBS restoration test.
-The earlier snapshot remains available. This slice is not complete; its
-Privacy dependency and a safe restoration check remain outstanding.
+Sanitized 1440p and 1080p profiles and matching collections are available in
+[OBS profiles and scene collections](../../../obs/README.md). Separate local
+copies were installed without overwriting the original, and Tom reports both
+look correct at first glance. They still require manual device, media, text,
+permission, and stream-service setup. A clean import and restoration check has
+not been performed; initial visual inspection does not complete this slice.
 
 ## Open questions
 

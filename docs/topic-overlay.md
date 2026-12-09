@@ -180,8 +180,9 @@ not the final text in an application. Firmware layers, remapping, and input
 methods such as Fcitx can make the display differ from resulting text.
 
 Tom reports that controls, device selection, workspace gating, reconnect, and
-OBS presentation work. Live lock and authentication-prompt checks remain open;
-see [Slice 8](project/work/S008-keystroke-presentation.md).
+OBS presentation work, and accepts the current behavior. Live lock and
+authentication-prompt suppression and timing remain unverified; see
+[Slice 8](project/work/S008-keystroke-presentation.md).
 
 ## YouTube chat overlay
 
@@ -366,10 +367,10 @@ connectivity. Preview needs the local service; switching does not. Do not rely
 on this status as a privacy guarantee.
 
 Tom reports that Vial bindings, scene confirmation, and preview work. Failure
-reporting and restoration on another setup have not been verified. Privacy still
-has outstanding immediate-entry and output-audio checks. Desktop audio and music
-are not promised silent. See the [OBS snapshot guide](../obs/README.md) for
-manual Privacy operation and restoration limits.
+reporting and restoration on another setup have not been verified. Tom accepts
+the current Privacy scene despite outstanding immediate-entry and output-audio
+checks. Desktop audio and music are not promised silent. See the
+[OBS guide](../obs/README.md) for manual Privacy operation and restoration limits.
 
 ## Verification
 
@@ -383,6 +384,6 @@ Historical test counts do not prove the current checkout passes. For a bounded
 manual check outside a broadcast, use harmless content to check topic updates,
 scrolling, clearing and recovery, keys controls and OBS output, and chat
 connection and presentation. Live lock and authentication-prompt timing, chat
-failure paths, and restored OBS output remain unverified. The
-[OBS snapshot guide](../obs/README.md) describes restoration checks; the
+failure paths, and cleanly restored OBS output remain unverified. The
+[OBS guide](../obs/README.md) describes restoration checks; the
 [performance guide](streaming-performance.md) covers a representative workload.

@@ -1,8 +1,7 @@
 ---
 id: S004
-status: In progress
+status: Done
 parent: B003
-blocked_by: Immediate entry and composed output tests remain unverified.
 ---
 
 # Simple independent Privacy scene
@@ -27,6 +26,13 @@ browser background or local presentation service.
 - A manual way to select Privacy is documented without requiring Vial controls
   or completion of the other scene slices.
 
+## Acceptance
+
+Tom accepts the current Privacy scene as complete despite the unmet immediate
+entry criterion and the unperformed output checks below. The saved 100 ms Fade
+and unverified composed audio remain limitations, not evidence that those
+criteria were met. Privacy also serves as Break and Ending for now.
+
 ## Tasks
 
 - [x] Select the static branded holding card and supply SVG and PNG assets.
@@ -41,10 +47,9 @@ browser background or local presentation service.
 
 ## Review
 
-The current implementation does not meet all existing acceptance criteria.
-Tom accepted the holding-card appearance and automatic microphone return, but
-has not reported the planned output check. The criteria above reflect the
-revised microphone policy; the slice is not yet accepted as complete.
+The current implementation does not meet all original acceptance criteria.
+Tom accepted the holding-card appearance and automatic microphone return, and
+now accepts the slice despite the missing immediate-entry and output checks.
 
 The saved active collection and profile were inspected read-only. The
 [sanitized snapshot and manual guidance](../../../obs/README.md) now preserve
@@ -69,17 +74,15 @@ for this review.
 - **Criterion 4, unverified.** Desktop Audio remains global and unmuted in the
   saved local collection; no dedicated music capture was added. Structure
   preserves that path, but no recording, listening test, or composed-output
-  test was performed or reported. The export mutes desktop and microphone
-  sources for safe restoration, not as evidence of live Privacy muting.
+  test was performed or reported. Check mute state and routing after restoring;
+  the saved files are not evidence of live Privacy muting.
 - **Criterion 5, documented.** The OBS guide describes manual scene selection,
   Studio Mode's Program transition requirement, and audio limitations without
   Vial. Manual operation has not been observed in a test.
 
-Before acceptance, resolve immediate entry and check actual output video and
-audio across entry, repeated entry, and exit from initially muted and unmuted
-states. Desktop audio/music must retain its intended state, and Privacy must
-remain usable without the browser service.
-Restoration import remains untested and belongs to S005.
+The checks above remain useful precautions, but Tom does not require further
+Privacy changes for completion. Restoration import remains untested and belongs
+to S005.
 
 ## Boundaries
 

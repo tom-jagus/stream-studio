@@ -3,17 +3,17 @@ id: B004
 status: In progress
 ---
 
-# Local presentation and static room scenes
+# Local presentation and stream scenes
 
 ## Outcome
 
-Serve local backgrounds and informational overlays and complete the six-scene
-collection with Starting, Break, Ending, and Privacy behaviour.
+Provide local informational overlays and OBS presentation for preparation,
+work, conversation, Break, Ending, and Privacy.
 
 ## Why
 
 Preparation, breaks, and endings need useful presentation without revealing the
-desktop. A separate Privacy action provides immediate concealment and mute.
+desktop. Privacy provides the current holding screen for Break and Ending.
 
 ## Boundaries
 
@@ -21,19 +21,16 @@ This is the third agreed step, after Working and Talking. OBS handles capture,
 audio, composition, and encoding. The local service owns presentation state and
 Browser Source content; it does not replace OBS.
 
-Starting, Break, and Ending share an anime-style illustrated room with a desk,
-computer, window, and city outside. Begin with still artwork and scene-specific
-text. Working and Talking may use informational overlays from the service but
-must not inherit the room background. Environmental variation and animation
-belong to B007.
+For now, the existing intro scenes support preparation and Privacy also serves
+as Break and Ending. A shared illustrated room, scene-specific text, and later
+environmental variation are deferred ideas, not requirements for the current
+setup. Working and Talking remain free of the room background.
 
-Starting prepares viewers; Break conceals the desktop and mutes the microphone;
-Ending summarizes the session. Privacy is a separate immediate concealment and
-mute action, not a command to stop broadcasting. B003 introduces its simple,
-browser-independent version; this brief owns any later presentation expansion.
-Preserve its microphone exclusion during Privacy and unchanged desktop/music
-audio. On leaving Privacy, the microphone may become audible if it was not
-separately muted.
+Privacy conceals desktop and camera captures and excludes the microphone
+without stopping the broadcast. Tom accepts the current scene for Break and
+Ending as well. Desktop and music audio may continue, and on leaving Privacy the
+microphone may become audible if it was not separately muted. The saved Fade
+and unverified output checks are documented in Slice 4.
 
 The first presentation feature is a Python local service and a transparent topic
 Browser Source, operated through a `stream` command. Store topic state under
@@ -54,15 +51,15 @@ Keep controls local and OBS credentials outside browser-delivered content.
 
 ## Acceptance criteria
 
-- The collection contains Starting, Working, Talking, Break, Ending, and Privacy,
-  with saved configuration and guidance sufficient to restore them.
-- Starting, Break, and Ending display the shared static room with appropriate
-  scene-specific text. Working and Talking remain free of the room background.
+- Intro scenes, Working, Talking, and Privacy support the current stream
+  purposes, with Privacy also used for Break and Ending. Saved configuration
+  and guidance allow restoration.
+- Working and Talking remain free of an illustrated room background.
 - The local service supplies usable Browser Source content and the agreed
   session information without requiring weather or other external data.
-- Entering Break or Privacy hides desktop captures and mutes the microphone.
-  Privacy remains usable when the background service is unavailable and does
-  not stop broadcasting.
+- Privacy is browser-independent, hides desktop captures, and excludes the
+  microphone without stopping the broadcast. Tom accepts the current scene and
+  its documented verification limits for Break and Ending as well.
 - Browser-visible assets, versioned configuration, and inspected OBS exports do
   not expose OBS credentials or confidential information.
 - Shared presentation state and styling avoid unnecessary duplication, and
@@ -70,6 +67,5 @@ Keep controls local and OBS credentials outside browser-delivered content.
 
 ## Open questions
 
-- Which artwork and additional informational fields should later versions include?
+- Should a future presentation add room artwork or more session information?
 - How should session information beyond the topic be edited locally?
-- What should happen to microphone mute state when leaving Break?

@@ -39,7 +39,8 @@ a confidentiality guarantee. See the operating guide before enabling it.
 
 - [Operating guide](docs/topic-overlay.md): service, overlays, desktop preview,
   privacy, YouTube credentials, and OBS scene controls.
-- [OBS scene snapshots](obs/README.md): saved scenes and restoration limits.
+- [OBS profiles and scenes](obs/README.md): native 1440p and 1080p setups,
+  restoration steps, and limits.
 - [Streaming performance](docs/streaming-performance.md): inspected laptop
   configuration, resource findings, and workload checks.
 - [Camera experiments](docs/camera-experiments.md): findings and unresolved tuning.

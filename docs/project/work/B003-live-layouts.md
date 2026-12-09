@@ -33,11 +33,11 @@ restricts the desktop working area to the left 75% of its width, leaving the
 right quarter for stream overlays. The laptop's 1920 × 1080 display is outside
 the initial capture scope. Preserve the full monitor source without resizing,
 cropping, or cutting it into a smaller capture region. Sidebar overlays may
-cover the reserved right quarter. Choose whole-frame output scaling through
-discovery rather than treating native 1440p output as a requirement. An earlier
-1440p stream was a comparison baseline, not a validated choice. The later
-[performance guide](../../streaming-performance.md) records a 1080p30 baseline.
-The reserved area is not a confidentiality boundary.
+cover the reserved right quarter. Native 1440p and 1080p profiles and matching
+scene collections are available for comparison. Their performance under the
+representative workload remains to be measured; see the
+[performance guide](../../streaming-performance.md). The reserved area is not
+a confidentiality boundary.
 
 YouTube is the initial streaming destination. Routine simultaneous local
 recording is not required. Tom reports upload capacity around 80 to 100 Mbps,
@@ -49,7 +49,7 @@ Talking makes the face camera dominant. Its initial scene family also includes
 Desk + face and Desk only for demonstrations. Desk + face keeps the small face
 view in Working's upper-right position; Desk only removes that inset. None of
 these camera-led scenes uses Working's sidebar, screen capture, or an illustrated
-room. A left-side chat variant is deferred.
+room. A face-and-chat variant is also available.
 
 Use Catppuccin Mocha and follow the visual guidance in
 `~/src/default/brand-identity/docs/brand/visual-usage.md` and `asset-handoff.md`.
@@ -99,5 +99,4 @@ for a usable initial layout.
   hardware, workload, upload connection, and streaming destination? Begin with
   [S001, output and capture discovery](S001-output-capture-discovery.md).
 - Which text sizes, camera sizes, and sidebar ordering work at the chosen output?
-- Which optional overlays should be visible by default? Chat is a possible
-  future sidebar use, not a new integration requirement.
+- Which optional overlays should be visible by default?

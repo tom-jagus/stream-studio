@@ -17,9 +17,9 @@ Local backgrounds and overlays provide session context without replacing OBS.
 
 - Camera settings can be restored, with reconnect and restart behaviour tested.
 - A local recording validates camera and audio feeds together.
-- Six OBS scenes support preparation, work, conversation, breaks, ending, and
-  immediate privacy. Working preserves screen readability; Talking prioritizes
-  the face camera.
+- OBS supports preparation, work, conversation, breaks, ending, and privacy.
+  Privacy also serves as Break and Ending for now. Working preserves screen
+  readability; Talking prioritizes the face camera.
 - Vial controls operate OBS without OBS focus. Opt-in system-wide keystroke
   presentation follows the agreed workspace and disclosure policy.
 - Local presentation works before environmental effects are added, and remains
@@ -34,11 +34,11 @@ setup guidance for Tom's Hyprland / Omarchy desktop. OBS handles capture, audio,
 composition, and encoding; a local service supplies backgrounds and overlays.
 
 Scope includes the EMEET S600 face camera, EMEET C950 overhead camera, repeatable
-audio settings, and Starting, Working, Talking, Break, Ending, and Privacy
-scenes. Working reserves the left 75% for screen content and the right 25% for
-cameras and overlays. Talking prioritizes a large face view. Neither uses an
-illustrated room. Starting, Break, and Ending share an anime-style room,
-initially static and later animated with local daylight and weather variation.
+audio settings, intro, Working, Talking, and Privacy scenes. Privacy is also
+used for Break and Ending for now. Working reserves the left 75% for screen
+content and the right 25% for cameras and overlays. Talking prioritizes a large
+face view. Neither uses an illustrated room. A shared illustrated room and
+weather or daylight effects are deferred ideas, not current requirements.
 
 A dedicated Vial layer, host-side handling, and OBS WebSocket are the intended
 control path. Keystroke presentation is system-wide and explicitly enabled,

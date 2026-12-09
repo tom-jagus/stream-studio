@@ -1,56 +1,69 @@
-# OBS scene snapshots
+# OBS profiles and scene collections
 
-`current-scenes.json` is a sanitized snapshot of the OBS collection saved on
-7 December 2026. It includes the working and talking scenes, Privacy, three
-intro scenes, their media sources, and the background music source. The removed
-`TALK - Desk + Face 2` scene is not included. It is a point-in-time snapshot,
-not a complete OBS backup or an automatically synchronized export.
+The repository contains two sanitized OBS setups:
 
-`working-scenes.json` is the earlier snapshot. `output-settings.ini` is an
-allowlisted reference to the saved 1080p output profile, not an importable
-profile. `assets/privacy.png` is the Privacy card.
+| Setup | Profile directory | Scene collection | Canvas and output |
+|---|---|---|---|
+| 1440p | `profiles/Stream-Studio-1440p/` | `scenes-1440p.json` | 2560 x 1440 |
+| 1080p | `profiles/Stream-Studio-1080p/` | `scenes-1080p.json` | 1920 x 1080 |
 
-The snapshot omits device identifiers, screen-capture tokens, local media paths,
-playlist entries, text content, and shortcuts. Camera and microphone sources
-must be reselected; the microphone is muted in the snapshot. Camera source
-settings and filters remain, and may override device-level settings. Inspect
-and verify them. The snapshot does not contain streaming or WebSocket credentials.
+Both profiles use 30 fps, x264, the `veryfast` preset, and a 13,500 kbps video
+bitrate. The 1080p collection is a scaled copy for a native 1080p canvas, not
+1440p output scaling. Tom's first visual inspection found both setups correct.
+A representative streaming comparison and a clean import and restoration
+check have not been completed.
+
+OBS profiles and scene collections are independent. Select the matching
+profile and collection in their respective menus before streaming. Switching
+one does not select the other.
 
 ## Restore
 
-Do not restore or switch collections during a broadcast. Close OBS and preserve
-the existing configuration first. From the repository root:
+Do not import or switch profiles or collections during a broadcast. Preserve
+existing OBS settings first. The profiles are allowlisted settings, not complete
+backups. The collections omit device identifiers, screen-capture tokens, local
+media paths, playlist entries, text content, and shortcuts. They contain no
+stream or WebSocket credentials. Inspect the files again before sharing them;
+a pattern scan is not a guarantee that every sensitive value was found.
 
-```bash
-bash obs/restore-scenes.sh
-```
+1. In OBS, use **Profile > Import** and select the appropriate profile directory
+   above. Repeat for the other profile if wanted. Configure the stream service
+   and credentials separately when needed.
+2. Select the matching profile, then use **Scene Collection > Import** to import
+   its JSON file. Select the imported collection. Repeat for the other setup.
+3. In each collection, select the face and overhead cameras and the microphone.
+   Inspect source settings and filters, audio routing, and mute state before
+   going live. The S600 is the face camera and the C950 is overhead.
+4. Select the screen and grant fresh PipeWire permission. Select
+   `obs/assets/privacy.png` for the Privacy image. Replace placeholder text and
+   reconnect external media and playlists as needed. `slow-linger-long` is
+   currently unused and can remain unset.
+5. Install the OBS Playlister plugin for background music and select its
+   playlist. Install JetBrains Mono and start the Stream Studio service for its
+   Browser Sources. See the [operating guide](../docs/topic-overlay.md).
+6. Check scenes, media, audio, browser sources, controls, and text readability
+   at the actual output size. Check the composed Program output, not only
+   Preview. Repeat for the other profile and collection.
 
-The script requires Bash, Python 3, and `pgrep`. It installs a separate
-`Stream Studio Restored` collection and refuses to overwrite an existing one.
-It does not activate the collection, restore an output profile, or start OBS.
-This updated snapshot has not been imported or verified in OBS.
+Importing these artifacts has not been verified as a full restoration. The
+current installed copies were created separately and Tom reports that both
+look correct at first glance. Device re-selection, media, layout fidelity, and
+Privacy after a clean import still need verification.
 
-After selecting the restored collection:
+## Privacy and earlier snapshots
 
-1. Select both cameras and the microphone, inspect their settings and filters,
-   and check audio levels and routing before unmuting. The C950 is currently
-   overhead and the S600 is the face camera.
-2. Select the screen and grant fresh PipeWire capture permission. Check the
-   Privacy card, which points to `obs/assets/privacy.png` in this checkout.
-3. Replace placeholder text and reconnect the local topic, keys, and chat
-   Browser Sources as needed. See [the operating guide](../docs/topic-overlay.md).
-4. Reconnect the break video, three intro videos, and four music sources in OBS.
-   Their files are maintained outside this repository. The background music
-   source also needs the OBS Playlister plugin and a newly selected playlist.
-5. Configure the output profile separately using `output-settings.ini` as a
-   reference. Inspect scenes, media playback, audio, and output-size readability.
+Tom accepts the current Privacy scene and uses it for Break and Ending as well.
+It excludes the screen, cameras, and microphone, but desktop audio and music can
+continue. The saved transition is a 100 ms Fade, and immediate entry and the
+full audio path have not been independently verified. On leaving Privacy, the
+microphone may become audible if it was not separately muted. Use
+`stream keys off` before sensitive input or Privacy; changing scenes does not
+stop key capture. Studio Mode requires transitioning Preview to Program.
 
-The current live Privacy scene has been tested by Tom and works as intended.
-That observation does not verify a restored collection. Privacy uses a local
-image and excludes the microphone, screen, and cameras, but desktop audio can
-continue. Selecting Privacy does not stop key capture; use `stream keys off`
-before sensitive input. Studio Mode requires transitioning Preview to Program.
-
-The restoration script and updated snapshot have not been tested together.
-A successful installation alone would not prove source availability, visual
-appearance, audio routing, or Privacy behavior in the restored collection.
+`current-scenes.json` is the earlier sanitized collection, and
+`working-scenes.json` is older still. `output-settings.ini` records the former
+1440p-canvas, 1080p-output profile. `restore-scenes.sh` installs only the
+`current-scenes.json` collection as `Stream Studio Restored`; it does not
+install the two profiles or the two newer collections. That script and snapshot
+have not been tested together. These older files are historical alternatives,
+not the two-setup restoration path above.

@@ -1,6 +1,6 @@
 ---
 id: B006
-status: In progress
+status: Done
 ---
 
 # System-wide keystroke presentation
@@ -27,8 +27,10 @@ an OBS Browser Source are the intended presentation path. Initially support
 only the Cheapino2 and W-CORNE external keyboards. Use passive evdev capture,
 xkbcommon interpretation, and narrow device-specific access rather than broad
 input-group membership or running HTTP as root. See the accepted findings in
-[Slice 7](S007-keystroke-capture-discovery.md) and the proposed implementation in
-[Slice 8](S008-keystroke-presentation.md), which is in progress.
+[Slice 7](S007-keystroke-capture-discovery.md) and the implementation in
+[Slice 8](S008-keystroke-presentation.md). Tom accepts the current behavior as
+complete for now, with the live lock and authentication-prompt timing checks
+still unverified.
 
 Presentation starts manually disabled after service restart. A local command
 must enable and disable it, and be suitable for a later Hyprland keybinding.
@@ -78,11 +80,11 @@ keyboard capture or privileged access is authorized by this brief.
   guarantee is claimed. Guidance and checks cover manual off before Break or
   Privacy and explicit re-enablement afterward.
 
-## Open questions
+## Accepted limitations
 
-- What lock and authentication suppression timing and remaining races can be
-  demonstrated on the actual setup?
-- Which visual defaults best support the demonstrations at OBS output size?
+Tom considers the current presentation sufficient. Live lock and authentication
+prompt suppression and its timing have not been verified. This acceptance does
+not establish that every original test criterion was met.
 
 ## Risks
 

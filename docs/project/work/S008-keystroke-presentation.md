@@ -1,6 +1,6 @@
 ---
 id: S008
-status: In progress
+status: Done
 parent: B006
 depends_on:
   - S006
@@ -77,10 +77,13 @@ combinations, and groups identical consecutive presses on the third press.
 Tom reports that the small disabled-state message works. It appears on both
 the OBS page and desktop preview.
 
-The current synthetic suite passed 75 tests across the project. Tom reports
+An earlier synthetic suite passed 75 tests across the project; later changes
+have not been covered by that result. Tom reports
 that both keyboard selection and controls work, along with workspace gating,
 reconnect, and OBS presentation. Live lock and authentication-prompt suppression
-and timing remain unverified. The slice is not yet accepted as complete.
+and timing remain unverified. Tom accepts the current behavior as complete for
+now despite those missing checks. The outstanding criteria and tasks below are
+retained as limitations, not claims that the checks were performed.
 
 ## Tasks
 

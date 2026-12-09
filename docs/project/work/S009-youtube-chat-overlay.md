@@ -1,6 +1,6 @@
 ---
 id: S009
-status: In progress
+status: Done
 parent: B004
 depends_on:
   - S006
@@ -70,12 +70,14 @@ Setup and operating guidance is in the
 Tom accepted a follow-up that validates malformed YouTube lookup responses and
 shares chat rendering between the overlay and preview. Regression tests were
 added for response validation, retry, asset delivery, and script order, but they
-have not been run. This acceptance does not complete the slice.
+have not been run. That earlier acceptance did not complete the slice.
 
 Failure handling, reconnect, browser rendering, and all stopping paths remain
 incompletely verified. The CLI also limits expiry input to nine digits, while
-the criterion specifies positive whole numbers without that limit. Further
-review and targeted checks are needed before accepting the slice.
+the criterion specifies positive whole numbers without that limit. Tom accepts
+the current chat behavior as complete for now despite these limitations and
+does not require further changes. Unchecked tasks below remain as evidence of
+what was not verified.
 
 ## Tasks
 

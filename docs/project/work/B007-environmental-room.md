@@ -17,9 +17,9 @@ preserving a usable presentation when updates are unavailable.
 
 ## Boundaries
 
-This is the final agreed stage after the core presentation and input
-visualization. Apply the room effects to Starting, Break, and Ending, not to
-Working or Talking.
+This is a deferred idea, not a requirement for the current setup. Privacy
+currently serves as Break and Ending. If room work is resumed, first agree which
+scenes should use it; Working and Talking remain outside its scope.
 
 Keep sky, city, window, room, and lighting separable during initial artwork and
 presentation work. The recommended progression is daylight states first,
