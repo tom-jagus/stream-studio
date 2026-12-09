@@ -57,6 +57,30 @@ class DesktopTests(unittest.TestCase):
             monitor["focused"] = not monitor["focused"]
         self.assertEqual(self.observe(), "Workspace not permitted")
 
+    def test_special_workspace_formats_fail_closed(self):
+        monitor = self.replies["monitors"][1]
+        for workspace in (
+            {"id": 0},
+            {"address": "", "type": "", "name": ""},
+        ):
+            monitor["specialWorkspace"] = workspace
+            self.assertIsNone(self.observe())
+        for workspace in (
+            {"id": -99},
+            {"address": "special:qconsole", "type": "special", "name": "special:qconsole"},
+            {"address": "", "type": "", "name": "special:qconsole"},
+        ):
+            monitor["specialWorkspace"] = workspace
+            self.assertEqual(self.observe(), "Workspace not permitted")
+        for workspace in (
+            {"id": False},
+            {"address": "", "type": ""},
+            {"address": None, "type": "", "name": ""},
+        ):
+            monitor["specialWorkspace"] = workspace
+            with self.assertRaises((KeyError, ValueError)):
+                self.observe()
+
     def test_both_lock_sources_suspend(self):
         self.assertEqual(self.observe("true"), "Screen locked")
         self.replies["locked"]["locked"] = True

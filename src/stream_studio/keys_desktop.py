@@ -94,7 +94,17 @@ class Desktop:
             raise ValueError("Uncertain monitor focus")
         monitor = focused[0]
         workspace = monitor["activeWorkspace"]["id"]
-        special = monitor["specialWorkspace"]["id"] != 0
+        special_workspace = monitor["specialWorkspace"]
+        if "id" in special_workspace:
+            if type(special_workspace["id"]) is not int:
+                raise ValueError("Invalid special workspace")
+            special = special_workspace["id"] != 0
+        else:
+            # Hyprland 0.57 reports an empty address/type/name when none is open.
+            fields = tuple(special_workspace[key] for key in ("address", "type", "name"))
+            if any(not isinstance(value, str) for value in fields):
+                raise ValueError("Invalid special workspace")
+            special = fields != ("", "", "")
         locked = self._query("locked")["locked"]
         if not isinstance(locked, bool) or type(workspace) is not int:
             raise ValueError("Invalid desktop state")
