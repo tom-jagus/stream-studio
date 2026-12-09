@@ -38,9 +38,13 @@ a pattern scan is not a guarantee that every sensitive value was found.
    `obs/assets/privacy.png` for the Privacy image. Replace placeholder text and
    reconnect external media and playlists as needed. `slow-linger-long` is
    currently unused and can remain unset.
-5. Install the OBS Playlister plugin for background music and select its
-   playlist. Install JetBrains Mono and start the Stream Studio service for its
-   Browser Sources. See the [operating guide](../docs/topic-overlay.md).
+5. Install [Playlist Deck](https://github.com/angeloruggieridj/obs-playlist-deck)
+   for background music. In its dock, select `Background music - playlist deck`,
+   add the music folder through the playlist's right-click menu, and choose
+   Shuffle. Folder addition includes subfolders. The playlist and local media
+   paths are not included in these scene collections. Check the source binding
+   in each collection. Install JetBrains Mono and start the Stream Studio
+   service for its Browser Sources. See the [operating guide](../docs/topic-overlay.md).
 6. Check scenes, media, audio, browser sources, controls, and text readability
    at the actual output size. Check the composed Program output, not only
    Preview. Repeat for the other profile and collection.
@@ -48,7 +52,9 @@ a pattern scan is not a guarantee that every sensitive value was found.
 Importing these artifacts has not been verified as a full restoration. The
 current installed copies were created separately and Tom reports that both
 look correct at first glance. Device re-selection, media, layout fidelity, and
-Privacy after a clean import still need verification.
+Privacy after a clean import still need verification. The Playlist Deck source
+and its copied compressor filters also need an off-air check in both collections,
+including a recording with scene transitions.
 
 ## Privacy and earlier snapshots
 
