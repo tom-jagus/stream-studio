@@ -23,9 +23,10 @@ and checks the Program scene, then records the last confirmation for the
 preview. It does not continuously monitor OBS. Keep credentials outside
 browser-visible assets and avoid focus-dependent typed commands.
 
-Explicit scene selection is in use. Microphone and other presentation actions
-remain undecided; separate mute and unmute actions are preferable to blind
-toggles. Privacy scene entry does not itself disable the keystroke overlay.
+Explicit scene selection is in use. The personal bindings also toggle face and
+overhead camera visibility and TALK chat visibility. Microphone controls remain
+undecided; separate mute and unmute actions are preferable to blind toggles.
+Privacy scene entry does not itself disable the keystroke overlay.
 
 ## Acceptance criteria
 
@@ -40,15 +41,16 @@ toggles. Privacy scene entry does not itself disable the keystroke overlay.
 
 ## Open questions
 
-- Are microphone or other presentation actions needed beyond scene selection?
+- Are microphone or other presentation actions needed beyond the current controls?
 - Has failure reporting and restoration been checked on the actual setup?
 
 ## Current evidence
 
-Tom reported that Vial scene bindings and preview confirmation worked with the
-previous scene names. The horizontal collections now use `WORK`, `TALK`, and
-`DESK`; updating and checking bindings for those names remains outstanding. The
-wrapper and its [setup guide](../../topic-overlay.md#obs-scene-controls) are in
-place. Failure reporting and restoration remain unverified. The preview reports
-the last checked scene, not live changes made directly in OBS. This brief remains
-Draft while the remaining actions and acceptance evidence are unsettled.
+Tom reported that the updated scene-selection bindings work. Camera and chat
+visibility bindings were added afterward; the final swapped assignments have not
+been reported as tested. The face-camera binding runs two toggles, which can get
+out of sync after a partial failure. The [operating guide](../../topic-overlay.md#obs-scene-controls)
+describes the current mapping. The wrapper confirms scene selection, but the
+visibility bindings do not use that confirmation or update the preview. Failure
+reporting and restoration remain unverified. This brief remains Draft while the
+remaining actions and acceptance evidence are unsettled.

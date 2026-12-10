@@ -295,8 +295,8 @@ restrictions above.
 The Vial streaming layer sends shortcuts to Hyprland. Bindings can run
 `obs-scene-switch`, which uses `obs-cmd` and OBS WebSocket to select the Program
 scene without focusing OBS. The wrapper queries OBS and records the last
-confirmed scene for the preview. Existing bindings need checking against the
-current scene names.
+confirmed scene for the preview. Other bindings use `obs-cmd` directly to
+toggle camera and chat visibility.
 
 ### Scene-control setup
 
@@ -341,15 +341,32 @@ bindings file:
 ```lua
 o.bind("CTRL + ALT + SHIFT + F12", "OBS Privacy",
   [[obs-scene-switch "PRIVACY"]])
-o.bind("CTRL + ALT + SHIFT + F11", "OBS Work",
+o.bind("CTRL + ALT + SHIFT + F7", "OBS Work",
   [[obs-scene-switch "WORK"]])
 ```
 
 Scene names must match the active OBS collection exactly, including case. The
-current horizontal collections use `WORK`, `TALK`, `DESK`, and `PRIVACY`;
-older bindings may still target removed scene names and need updating. Adapt
-the examples and other bindings to the collection and keep each command string
-on one line. After editing, run `hyprctl reload` and `hyprctl configerrors`.
+current horizontal collections use `WORK`, `TALK`, `DESK`, and `PRIVACY`.
+Adapt the examples and other bindings to the collection and keep each command
+string on one line. After editing, run `hyprctl reload` and
+`hyprctl configerrors`.
+
+The personal Hyprland bindings use Ctrl+Alt+Shift with these function keys:
+
+| Key | Action |
+|---|---|
+| F12 | Select PRIVACY. |
+| F11 | Toggle the face camera in `CAM - Face composition`, then toggle the face composition in DESK. |
+| F10 | Toggle the overhead camera in `CAM - Desk composition`. |
+| F9 | Toggle the `talk_live_chat` group in TALK. |
+| F8 / F7 / F6 | Select TALK / WORK / DESK. |
+| F5 / F4 / F3 | Select INTRO - Beyond the screen / Digital workshop / The thought process. |
+
+F11 runs two separate toggles. If the second fails after the first succeeds, the
+states can become unsynchronized and require manual correction in OBS. These
+visibility commands load the same WebSocket connection settings, but do not use
+the scene wrapper's confirmation or update the preview status.
+
 The wrapper can also be invoked in a terminal:
 
 ```bash
@@ -368,9 +385,10 @@ changes are not tracked, and a successful check does not establish continued
 connectivity. Preview needs the local service; switching does not. Do not rely
 on this status as a privacy guarantee.
 
-Tom reported that Vial bindings, scene confirmation, and preview worked with the
-previous scene names. The bindings have not been confirmed against the new scene
-names. Failure reporting and restoration on another setup remain unverified.
+Tom reported that the updated scene-selection bindings work. The camera and
+chat bindings were added afterward; the final swapped assignments have not been
+reported as tested. Failure reporting and restoration on another setup remain
+unverified.
 Tom accepts the current Privacy scene despite outstanding immediate-entry and
 output-audio checks. Desktop audio and music are not promised silent. See the
 [OBS guide](../obs/README.md) for manual Privacy operation and restoration limits.
