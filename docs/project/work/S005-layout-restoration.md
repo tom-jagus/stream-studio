@@ -47,11 +47,11 @@ machine settings or duplicating camera tuning.
 ## Current artifacts
 
 Sanitized 1440p and 1080p profiles and matching collections are available in
-[OBS profiles and scene collections](../../../obs/README.md). Separate local
-copies were installed without overwriting the original, and Tom reports both
-look correct at first glance. They still require manual device, media, text,
+[OBS profiles and scene collections](../../../obs/README.md). The current 1440p
+collection was scaled from the revised 1080p horizontal collection, and Tom
+reports that it looks good. Both still require manual device, media, text,
 permission, and stream-service setup. A clean import and restoration check has
-not been performed; initial visual inspection does not complete this slice.
+not been performed; visual inspection does not complete this slice.
 
 ## Open questions
 

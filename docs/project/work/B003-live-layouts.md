@@ -45,11 +45,10 @@ varying with time of day; this is not a measured sustained minimum. The expected
 workload is a terminal with Herdr and subscription-backed AI tools, a web browser,
 and a music TUI, rather than local model inference or other heavy workloads.
 
-Talking makes the face camera dominant. Its initial scene family also includes
-Desk + face and Desk only for demonstrations. Desk + face keeps the small face
-view in Working's upper-right position; Desk only removes that inset. None of
-these camera-led scenes uses Working's sidebar, screen capture, or an illustrated
-room. A face-and-chat variant is also available.
+Talking makes the face camera dominant. The current `TALK` scene includes a
+hidden chat group. `DESK` shows the overhead camera with a toggleable face inset
+at the same position as Working. Neither scene uses Working's sidebar, screen
+capture, or an illustrated room.
 
 Use Catppuccin Mocha and follow the visual guidance in
 `~/src/default/brand-identity/docs/brand/visual-usage.md` and `asset-handoff.md`.

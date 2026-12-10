@@ -51,6 +51,7 @@ screen-and-sidebar composition.
 
 ## Review
 
+The evidence below describes the initial delivery, not the current scene graph.
 S003 is Done by Tom's explicit acceptance of the initial three-scene delivery.
 Its scope includes the desk-led companions and deliberately omits branding.
 The selected output is 1440p30; S001 is not a completion dependency for this
@@ -69,13 +70,11 @@ as completed. Acceptance is based on his live observation and the structural
 checks, not a claim of recording verification, measured performance headroom,
 or new camera-quality testing.
 
-The [sanitized scene snapshot](../../../obs/README.md) includes all three TALK
-scenes and four Working variants. Scene-item transforms and source references
-were checked against the saved local collection. No live OBS changes or import
-were made during export; restoration remains untested and belongs to S005.
-
-A future face-plus-chat variant may place chat on the left with Tom framed to
-its right. It is deferred, not an outstanding requirement of this delivery.
+The original three TALK scenes and four Working variants have since been
+replaced. The [current snapshots](../../../obs/README.md) contain one TALK
+scene with a hidden chat group and one DESK scene with a toggleable face inset.
+The earlier checks describe the initial delivery, not the revised scenes.
+Restoration remains untested and belongs to S005.
 
 ## Boundaries
 

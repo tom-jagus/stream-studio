@@ -51,12 +51,13 @@ The current implementation does not meet all original acceptance criteria.
 Tom accepted the holding-card appearance and automatic microphone return, and
 now accepts the slice despite the missing immediate-entry and output checks.
 
-The saved active collection and profile were inspected read-only. The
-[sanitized snapshot and manual guidance](../../../obs/README.md) now preserve
-Privacy and the shared microphone routing. At the earlier inspection, saved
-output settings matched the repository's 1440p30 reference. No live scene,
-device, mute state, recording, broadcast, or plugin installation was changed
-for this review.
+The following findings describe the earlier read-only inspection, when Privacy
+used a static image. The [current snapshots and manual guidance](../../../obs/README.md)
+now show a local Privacy animation and a separate music source, with the
+microphone omitted. The current composed output and audio remain unverified.
+At the earlier inspection, saved output settings matched the 1440p30 reference.
+No live scene, device, mute state, recording, broadcast, or plugin installation
+was changed for that review.
 
 - **Criterion 1, partial.** Local `PRIVACY` contains only the locked, opaque
   2560 × 1440 holding-card image at 1:1 scale, with no screen, camera, browser,

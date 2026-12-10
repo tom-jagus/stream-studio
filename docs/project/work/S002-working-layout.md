@@ -65,6 +65,7 @@ terminal and browser work readable alongside face and overhead camera views.
 
 ## Review
 
+The evidence below describes the initial delivery, not the current scene graph.
 S002 is Done by Tom's acceptance of the initial delivery. He accepts camera
 framing, terminal readability, observed playback performance, and the current
 website treatment. His final output check confirms readable website and
@@ -94,10 +95,11 @@ longer a dependency at Tom's request; its own status is unchanged.
 - Camera and screen sources are shared rather than independently duplicated.
   The four variants show both cameras, face only, overhead only, or neither.
 
-The accepted [Working snapshot](../../../obs/README.md) preserves the scene
-configuration and relevant output settings with private values replaced. Its
-structural and privacy checks passed; restoration import remains untested and
-does not complete S005.
+The original Working delivery was saved with private values replaced. The
+[current snapshots](../../../obs/README.md) supersede that initial four-variant
+structure with one WORK scene and shared camera compositions. The earlier
+structural and privacy checks do not verify the revised layout or its restoration;
+a clean import remains outstanding under S005.
 
 Tom's playback review found no performance issue in the current composition.
 No new instrumented performance measurement was made, so zero dropped frames or

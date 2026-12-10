@@ -8,14 +8,20 @@ The repository contains two sanitized OBS setups:
 | 1080p | `profiles/Stream-Studio-1080p/` | `scenes-1080p.json` | 1920 x 1080 |
 
 Both profiles use 30 fps, x264, the `veryfast` preset, and a 13,500 kbps video
-bitrate. The 1080p collection is a scaled copy for a native 1080p canvas, not
-1440p output scaling. Tom's first visual inspection found both setups correct.
-A representative streaming comparison and a clean import and restoration
-check have not been completed.
+bitrate. The 1440p collection scales the current 1080p horizontal layouts for
+its native canvas. Tom's initial visual check found the 1440p result satisfactory.
+A representative streaming comparison and a clean import and restoration check
+have not been completed.
+
+Both snapshots contain the horizontal `WORK`, `TALK`, `DESK`, and `PRIVACY`
+scenes, two camera compositions, and three INTRO scenes. Vertical scenes are not
+included. `WORK` contains its sidebar directly; `TALK` has a hidden chat group,
+and `DESK` has a toggleable face-camera composition.
 
 OBS profiles and scene collections are independent. Select the matching
 profile and collection in their respective menus before streaming. Switching
-one does not select the other.
+one does not select the other. The snapshots save `CAM - Face composition` as
+the current scene, so choose a safe Program scene before starting an output.
 
 ## Restore
 
@@ -34,12 +40,11 @@ a pattern scan is not a guarantee that every sensitive value was found.
 3. In each collection, select the face and overhead cameras and the microphone.
    Inspect source settings and filters, audio routing, and mute state before
    going live. The S600 is the face camera and the C950 is overhead.
-4. Select the screen and grant fresh PipeWire permission. Select
-   `obs/assets/privacy.png` for the Privacy image. Replace placeholder text and
-   reconnect external media and playlists as needed. `slow-linger-long` is
-   currently unused and can remain unset.
+4. Select the screen and grant fresh PipeWire permission. Reconnect the Privacy
+   animation and other external media, and replace placeholder text as needed.
+   `slow-linger-long` is currently unused and can remain unset.
 5. Install [Playlist Deck](https://github.com/angeloruggieridj/obs-playlist-deck)
-   for background music. In its dock, select `Background music - playlist deck`,
+   for background music. In its dock, select `media background_music_playlist_deck`,
    add the music folder through the playlist's right-click menu, and choose
    Shuffle. Folder addition includes subfolders. The playlist and local media
    paths are not included in these scene collections. Check the source binding
@@ -50,11 +55,11 @@ a pattern scan is not a guarantee that every sensitive value was found.
    Preview. Repeat for the other profile and collection.
 
 Importing these artifacts has not been verified as a full restoration. The
-current installed copies were created separately and Tom reports that both
-look correct at first glance. Device re-selection, media, layout fidelity, and
-Privacy after a clean import still need verification. The Playlist Deck source
-and its copied compressor filters also need an off-air check in both collections,
-including a recording with scene transitions.
+installed 1440p collection was created from the current 1080p collection.
+Device re-selection, media, layout fidelity, and Privacy after a clean import
+still need verification. The Playlist Deck source and its copied compressor
+filters also need an off-air check in both collections, including a recording
+with scene transitions.
 
 ## Privacy and earlier snapshots
 

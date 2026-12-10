@@ -96,8 +96,7 @@ The page polls roughly once per second and inserts text, not HTML. A loaded
 page retains its last topic and retries if updates fail, so stopping the service
 does not hide a stale topic. Clear it while the service is running or hide the
 source in OBS. If the initial page load fails, start the service and refresh the
-source. Keep the previous OBS text source hidden as a manual fallback. Privacy
-must remain browser-independent.
+source. Privacy must remain browser-independent.
 
 Styling lives in `src/stream_studio/web/topic.css` and scrolling speed in
 `topic.js`. There is no general application configuration file yet.
@@ -293,10 +292,11 @@ restrictions above.
 
 ## OBS scene controls
 
-The Vial streaming layer sends shortcuts to Hyprland. Bindings run
+The Vial streaming layer sends shortcuts to Hyprland. Bindings can run
 `obs-scene-switch`, which uses `obs-cmd` and OBS WebSocket to select the Program
 scene without focusing OBS. The wrapper queries OBS and records the last
-confirmed scene for the preview.
+confirmed scene for the preview. Existing bindings need checking against the
+current scene names.
 
 ### Scene-control setup
 
@@ -342,10 +342,12 @@ bindings file:
 o.bind("CTRL + ALT + SHIFT + F12", "OBS Privacy",
   [[obs-scene-switch "PRIVACY"]])
 o.bind("CTRL + ALT + SHIFT + F11", "OBS Work",
-  [[obs-scene-switch "WORK - Face: ON, Desk: ON"]])
+  [[obs-scene-switch "WORK"]])
 ```
 
-Scene names must match the active OBS collection exactly, including case. Adapt
+Scene names must match the active OBS collection exactly, including case. The
+current horizontal collections use `WORK`, `TALK`, `DESK`, and `PRIVACY`;
+older bindings may still target removed scene names and need updating. Adapt
 the examples and other bindings to the collection and keep each command string
 on one line. After editing, run `hyprctl reload` and `hyprctl configerrors`.
 The wrapper can also be invoked in a terminal:
@@ -366,10 +368,11 @@ changes are not tracked, and a successful check does not establish continued
 connectivity. Preview needs the local service; switching does not. Do not rely
 on this status as a privacy guarantee.
 
-Tom reports that Vial bindings, scene confirmation, and preview work. Failure
-reporting and restoration on another setup have not been verified. Tom accepts
-the current Privacy scene despite outstanding immediate-entry and output-audio
-checks. Desktop audio and music are not promised silent. See the
+Tom reported that Vial bindings, scene confirmation, and preview worked with the
+previous scene names. The bindings have not been confirmed against the new scene
+names. Failure reporting and restoration on another setup remain unverified.
+Tom accepts the current Privacy scene despite outstanding immediate-entry and
+output-audio checks. Desktop audio and music are not promised silent. See the
 [OBS guide](../obs/README.md) for manual Privacy operation and restoration limits.
 
 ## Verification
